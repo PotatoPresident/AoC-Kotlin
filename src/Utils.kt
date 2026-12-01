@@ -1,8 +1,6 @@
 import com.microsoft.z3.*
 import java.io.File
 import java.util.*
-import kotlin.collections.ArrayList
-import kotlin.experimental.ExperimentalTypeInference
 import kotlin.time.Duration
 import kotlin.time.DurationUnit
 import kotlin.time.measureTime
@@ -34,12 +32,12 @@ fun puzzle(year: Int, day: Int, action: Puzzle.() -> Unit) {
 
     println("Puzzle: $year Day $day")
     println("Setup Time: ${totalTime - puzzle.results.sumOf { it.second.inWholeNanoseconds }.toDuration(DurationUnit.NANOSECONDS)}")
-    puzzle.results.forEachIndexed { i, (s, time) ->
+    puzzle.results.forEachIndexed { i, [s, time] ->
         println("Part ${i + 1} in $time")
     }
     println("Total Time: $totalTime")
     println()
-    puzzle.results.forEachIndexed { i, (s, time) ->
+    puzzle.results.forEachIndexed { i, [s, time] ->
         println("Part ${i + 1}: $s")
     }
 }
@@ -126,19 +124,17 @@ inline fun <T> Iterable<T>.takeUntil(predicate: (T) -> Boolean): List<T> {
     return list
 }
 
-@OptIn(ExperimentalTypeInference::class)
 @OverloadResolutionByLambdaReturnType
 inline fun <T> Iterable<T>.sumOfIndexed(selector: (i: Int, T) -> Int): Int {
     var sum = 0
-    for ((i, el) in this.withIndex()) sum += selector(i, el)
+    for ([i, el] in this.withIndex()) sum += selector(i, el)
     return sum
 }
 
-@OptIn(ExperimentalTypeInference::class)
 @OverloadResolutionByLambdaReturnType
 inline fun <T> Iterable<T>.sumOfIndexed(selector: (i: Int, T) -> Long): Long {
     var sum = 0L
-    for ((i, el) in this.withIndex()) sum += selector(i, el)
+    for ([i, el] in this.withIndex()) sum += selector(i, el)
     return sum
 }
 
@@ -223,13 +219,13 @@ inline fun <T> dijkstra(
 ): DijkstraPath<T>? {
     val dist = hashMapOf<T, Int>()
     val prev = hashMapOf<T, T>()
-    val queue = PriorityQueue<Pair<T, Int>>(compareBy { (_, c) -> c })
+    val queue = PriorityQueue<Pair<T, Int>>(compareBy { [_, c] -> c })
 
     dist[initial] = 0
     queue.offer(initial to 0)
 
     while (queue.isNotEmpty()) {
-        val (current, currentCost) = queue.poll()
+        val [current, currentCost] = queue.poll()
         if (currentCost > dist[current]!!) continue
 
         if (isEnd(current)) {
@@ -237,7 +233,7 @@ inline fun <T> dijkstra(
             return DijkstraPath(end = current, path = path, cost = currentCost)
         }
 
-        for ((new, edgeCost) in neighbors(current)) {
+        for ([new, edgeCost] in neighbors(current)) {
             val newCost = currentCost + edgeCost
             val oldCost = dist.getOrDefault(new, Int.MAX_VALUE)
             if (newCost < oldCost) {
@@ -267,7 +263,7 @@ fun <T> dijkstraAllPaths(
     var minEndCost = Int.MAX_VALUE
 
     while (queue.isNotEmpty()) {
-        val (current, currentCost) = queue.poll()
+        val [current, currentCost] = queue.poll()
 
         if (currentCost > dist[current]!!) continue
 
@@ -281,7 +277,7 @@ fun <T> dijkstraAllPaths(
             }
         }
 
-        for ((next, edgeCost) in neighbors(current)) {
+        for ([next, edgeCost] in neighbors(current)) {
             val newCost = currentCost + edgeCost
             val oldCost = dist.getOrDefault(next, Int.MAX_VALUE)
 
