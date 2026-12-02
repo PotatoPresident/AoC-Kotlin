@@ -16,6 +16,6 @@ fun main() = puzzle(2026, 2) {
     }
 
     submit {
-        inst.length * 6 - 5
+        inst.length * 6 - 5 + "oygbvr".indexOfFirst { it in input }
     }
 }
