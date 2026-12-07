@@ -8,6 +8,8 @@ interface AbstractPoint {
 }
 
 data class Point(val x: Int, val y: Int) : Comparable<Point>, AbstractPoint {
+    constructor(x: List<Int>) : this(x[0], x[1])
+
     override fun compareTo(other: Point): Int {
         return if (y == other.y) x.compareTo(other.x) else y.compareTo(other.y)
     }
