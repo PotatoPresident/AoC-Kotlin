@@ -2,12 +2,9 @@ package y26
 
 import Point
 import com.microsoft.z3.IntExpr
-import com.microsoft.z3.Native.mkSolver
 import com.microsoft.z3.Status
 import com.sschr15.chekt.Memoize
-import counts
 import findInts
-import productOf
 import puzzle
 import splitWhitespace
 import z3Context
